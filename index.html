@@ -7829,6 +7829,7 @@ html.lite #lpost svg{width:24px;height:24px}
 html.lite #v1,html.lite #v3{padding-top:14px}
 html.lite #lpost{display:none!important}
 html.lite #lstf{display:none!important}
+html.lite .hero{text-align:center}html.lite #ttl{display:inline-block;vertical-align:middle}.ltag{display:inline-block;vertical-align:middle;margin-left:8px;padding:3px 9px 2px;border-radius:99px;background:var(--terra);color:var(--card);font:800 .7rem Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;position:relative;top:-1px}
 html.lite .fpc .lpn{display:block;margin:6px 0 12px;font-size:.8rem;font-weight:600;color:var(--mute)}
 html.lite .fpc #q{min-height:42px;padding:8px 14px;margin-bottom:10px}
 html.lite .ltile{border:0!important;background:color-mix(in srgb,var(--ink) 5%,transparent)!important;font-weight:500!important;color:var(--ink)}
@@ -7879,6 +7880,7 @@ html.lite .pfped,html.lite #favf,html.lite label:has(#pf_meals),html.lite label:
     var pa=$("pfA");if(pa&&!$("litec")){var c=document.createElement("div");c.id="litec";c.className="card litec";var T3=function(a,b,d){return typeof TT==="function"?TT(a,b,d):a};
       c.innerHTML='<div><b>'+T3("Versión sencilla","Versió senzilla","Simple version")+'</b><p>'+T3("¿Menú, recetas y lista de la compra?","Menú, receptes i llista de la compra?","Menu, recipes and shopping list?")+'</p></div><button type="button" class="btn sm" id="litefull">'+T3("App completa","App completa","Full app")+'</button>';
       c.setAttribute("data-notr","1");pa.insertBefore(c,pa.firstChild);$("litefull").onclick=function(){try{localStorage.removeItem("pa_lite")}catch(e){}location.href=location.pathname}}
+    var tl=$("ttl");if(tl&&!$("ltag")){var tg=document.createElement("span");tg.id="ltag";tg.className="ltag";tg.textContent="Lite";tl.after(tg)}
     var fpc=document.querySelector("#v1 .fpc");if(fpc&&!$("lpbar")){var tip=fpc.querySelector(":scope>p.mute");if(tip){var bar=fpc.querySelector(".tkh");bar.id="lpbar";tip.style.display="none";var fn=$("fp_n"),tb=fpc.querySelector(".tkbar");if(fn&&tb){fn.classList.add("lpn");tb.after(fn)}
       var pb=document.createElement("button");pb.type="button";pb.className="lpbtn";pb.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg><span>'+(typeof TT==="function"?TT("Su póster","El seu pòster","Their poster"):"Su póster")+'</span>';pb.onclick=function(){try{posterOpen()}catch(e){}};bar.appendChild(pb)}}
     document.querySelectorAll("#pfA h3.sec").forEach(function(x){if(/^(Alimentación|Alimentació|Feeding|Sugerencias|Suggeriments|Suggestions)$/.test(x.textContent.trim()))x.style.display="none"});
