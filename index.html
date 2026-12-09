@@ -3564,7 +3564,7 @@ function renderBabies(){
     nb.onclick=e=>{e.stopPropagation();const o=pop.classList.toggle("hide");nb.setAttribute("aria-expanded",String(!o))};
     pop.querySelectorAll("[data-bpi]").forEach(b=>b.onclick=()=>{close();const i=+b.dataset.bpi;if(i!==DB.cur)switchBaby(i)});
     pop.querySelector("[data-bpadd]").onclick=()=>{close();addBaby()};
-    {const st=$("pfbabs");if(st){const many=DB.babies.length>1;st.classList.toggle("hide",!many);st.innerHTML=many?DB.babies.map((b,i)=>`<button type="button" class="pfbb${i===DB.cur?" on":""}" data-pfbb="${i}" aria-pressed="${i===DB.cur}">${av(b,i)}<span data-clarity-mask="true">${esc(bname(b,i))}</span></button>`).join("")+`<button type="button" class="pfbb add" data-pfbbadd="1" aria-label="${TT("Añadir bebé","Afegeix un nadó","Add baby")}"><span class="bav">+</span></button>`:"";st.querySelectorAll("[data-pfbb]").forEach(b=>b.onclick=()=>{const i=+b.dataset.pfbb;if(i!==DB.cur)switchBaby(i)});const ad=st.querySelector("[data-pfbbadd]");if(ad)ad.onclick=addBaby}}
+    {const st=$("pfbabs");if(st){const many=DB.babies.length>1||!!window.LITE;st.classList.toggle("hide",!many);st.innerHTML=many?DB.babies.map((b,i)=>`<button type="button" class="pfbb${i===DB.cur?" on":""}" data-pfbb="${i}" aria-pressed="${i===DB.cur}">${av(b,i)}<span data-clarity-mask="true">${esc(bname(b,i))}</span></button>`).join("")+`<button type="button" class="pfbb add" data-pfbbadd="1" aria-label="${TT("Añadir bebé","Afegeix un nadó","Add baby")}"><span class="bav">+</span></button>`:"";st.querySelectorAll("[data-pfbb]").forEach(b=>b.onclick=()=>{const i=+b.dataset.pfbb;if(i!==DB.cur)switchBaby(i)});const ad=st.querySelector("[data-pfbbadd]");if(ad)ad.onclick=addBaby}}
     if(!window.__bpopC){window.__bpopC=1;document.addEventListener("click",e=>{const p=$("bpop");if(p&&!p.classList.contains("hide")&&!p.contains(e.target)&&!e.target.closest("#pnb")){p.classList.add("hide");const n=$("pnb");if(n)n.setAttribute("aria-expanded","false")}})}}}
   $("bdel_t").textContent="Borra todo lo anotado de "+(S.nm||"este bebé")+". Se puede recuperar durante 30 días.";
 }
@@ -7807,6 +7807,48 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden)flush()})})
 document.addEventListener("click",e=>{const b=e.target.closest("[data-fb][data-d][data-ml]");if(!b)return;const q=`[data-fb="${b.dataset.fb}"][data-d="${b.dataset.d}"][data-ml="${b.dataset.ml}"]`,t0=b.getBoundingClientRect().top,box=sc(b);
   const fix=()=>{const n=document.querySelector(q);if(!n||!n.offsetParent)return;const d=n.getBoundingClientRect().top-t0;if(Math.abs(d)>2){const bx=sc(n);if(bx===document.scrollingElement||bx===document.documentElement)window.scrollBy(0,d);else bx.scrollTop+=d}};
   requestAnimationFrame(()=>{fix();setTimeout(fix,60);setTimeout(fix,250)})},true)})();
+</script>
+<!-- LITE: versión sencilla (solo registrar alimentos y alérgenos + póster). Se activa con ?lite=1 y queda guardada en este navegador; ?lite=0 la quita. -->
+<style>
+html.lite #nA,html.lite #nC,html.lite #fsw,html.lite #pbw,html.lite #pfP,html.lite #ob_tour{display:none!important}
+html.lite body[data-v="3"] .tabs #nB.on{background:transparent!important;color:var(--mute)!important}
+html.lite body[data-v="3"] .tabs #nB.on+#nAL{background:color-mix(in srgb,var(--ink) 9%,transparent)!important;color:var(--blue)!important}
+html.lite #lpost{display:none;position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:14px;z-index:5;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--terra);place-items:center;cursor:pointer;padding:0}
+html.lite body[data-v="1"] #lpost,html.lite body[data-v="3"] #lpost{display:grid}
+html.lite #lpost svg{width:24px;height:24px}
+html.lite body #pfbabs.pfbabs{display:flex!important;gap:16px;margin:6px 2px 20px;padding:8px!important;overflow:visible!important}
+html.lite body #pfbabs .pfbb{flex-direction:column;min-width:0;padding:0}
+html.lite body #pfbabs .pfbb>span[data-clarity-mask]{display:none}
+html.lite body #pfbabs.pfbabs .pfbb .bav{width:58px!important;height:58px!important;min-width:58px!important;min-height:58px!important;max-height:58px!important;flex:none!important;aspect-ratio:1/1;border-radius:50%!important;padding:0!important;font-size:1.3rem!important}html.lite body #pfbabs.pfbabs .pfbb{height:auto!important;width:auto!important;border:0!important;background:none!important}html.lite #pfin2 .pf label:has(#pf_diet){border-top:0!important;padding-top:0!important}
+html.lite body #pfbabs .pfbb.on .bav{box-shadow:0 0 0 3px var(--bg),0 0 0 5.5px var(--terra)!important}
+html.lite body #pfbabs .pfbb.add .bav{background:none!important;border:1.5px dashed var(--blue)!important;color:var(--blue)!important;box-shadow:none!important}
+html.lite label:has(#pf_meals),html.lite label:has(#pf_sty),html.lite label:has(#pf_every),html.lite label:has(#pf_cx),html.lite label:has(#pf_fz),html.lite #pf_mlh,html.lite #pf_sth,html.lite #pf_stn,html.lite #pf_note,html.lite #dpop,html.lite .prow:has(button[onclick*="appTour"]){display:none!important}
+</style>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search),on=false;
+  try{if(q.get("lite")==="1")localStorage.setItem("pa_lite","1");if(q.get("lite")==="0")localStorage.removeItem("pa_lite");on=localStorage.getItem("pa_lite")==="1"}catch(e){on=q.get("lite")==="1"}
+  window.LITE=on;if(!on)return;
+  document.documentElement.classList.add("lite");
+  try{document.title="Primeros alimentos · Lite"}catch(e){}
+  function $(i){return document.getElementById(i)}
+  function setup(){
+    var nB=$("nB"),t4=$("t4");if(!nB||!t4||typeof SW==="undefined")return false;
+    var sp=nB.querySelector("span");if(sp)sp.textContent=(typeof TT==="function"?TT("Alimentos","Aliments","Foods"):"Alimentos");
+    if(!$("nAL")){var b=document.createElement("button");b.id="nAL";b.type="button";
+      b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v5c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6z"/><path d="M12 8v5M12 16.5v.01"/></svg><span>'+(typeof TT==="function"?TT("Alérgenos","Al·lèrgens","Allergens"):"Alérgenos")+'</span>';
+      nB.after(b)}
+    nB.onclick=function(){SW[0][2]();window.scrollTo(0,0)};
+    $("nAL").onclick=function(){SW[1][2]();window.scrollTo(0,0)};
+    t4.onclick=function(){window.PTAB="a";SW[9][2]();window.scrollTo(0,0)};
+    if(!$("lpost")){var h=document.querySelector(".hero");if(h){var p=document.createElement("button");p.id="lpost";p.type="button";p.setAttribute("aria-label",typeof TT==="function"?TT("Ver su póster","Veure el seu pòster","See their poster"):"Ver su póster");
+      p.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg>';
+      p.onclick=function(){try{posterOpen()}catch(e){}};document.body.appendChild(p)}}
+    document.querySelectorAll("#pfA h3.sec").forEach(function(x){if(/Plan de comidas|Pla d'àpats|Meal plan/.test(x.textContent))x.textContent=(typeof TT==="function"?TT("Alimentación","Alimentació","Feeding"):"Alimentación")});
+    return true}
+  function guard(){try{if(!setup())return;if(typeof curV!=="undefined"&&(curV===2||curV===5)){SW[0][2]()}if(typeof curV!=="undefined"&&curV===4&&window.PTAB!=="a"){window.PTAB="a";tab(4)}}catch(e){}}
+  setInterval(guard,400);document.addEventListener("DOMContentLoaded",guard);guard();
+})();
 </script>
 </body>
 </html>
