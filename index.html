@@ -7832,19 +7832,18 @@ html.lite #lstf{display:none!important}
 html.lite .tabs{display:none!important}
 html.lite body.lhome main>section,html.lite body.lhome #fsw,html.lite body.lhome .age{display:none!important}
 #lhome{display:none}html.lite body.lhome #lhome{display:block;padding:6px 0 120px}
-html.lite #lplus{display:none;position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:72px;height:72px;border-radius:50%;border:0;background:var(--terra);color:#fff;box-shadow:0 10px 28px color-mix(in srgb,var(--terra) 45%,transparent);cursor:pointer;z-index:20;place-items:center}
+html.lite #lplus{display:none;position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:64px;height:64px;border-radius:50%;border:0;background:var(--terra);color:#fff;box-shadow:0 10px 28px color-mix(in srgb,var(--terra) 45%,transparent);cursor:pointer;z-index:20;place-items:center}
 html.lite body.lhome #lplus{display:grid}html.lite #lplus svg{width:32px;height:32px}
 html.lite #lprof{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:14px;z-index:5;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}html.lite #lprof svg{width:22px;height:22px}
 html.lite body.lhome #lpost{display:grid!important}
-.lhring{position:relative;width:min(78vw,300px);aspect-ratio:1;margin:8px auto 18px}.lhring svg{width:100%;height:100%}
-.lhtrk{fill:none;stroke:color-mix(in srgb,var(--ink) 9%,transparent);stroke-width:20}.lhprg{fill:none;stroke:var(--terra);stroke-width:20;stroke-linecap:round;transition:stroke-dashoffset .6s}
-.lhc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.lhn{font-family:"Luckiest Guy",system-ui,sans-serif;font-weight:400;font-size:clamp(3.6rem,20vw,5rem);line-height:1;color:var(--ink);margin:6px 0 2px}.lhl{color:var(--mute);font-weight:600;font-size:.92rem}
-.lhsec{display:block;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:14px 16px 16px;margin:0 0 12px;color:inherit;font:inherit}
-.lhsec h3{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:.95rem}.lhsec h3 em{font-style:normal;color:var(--mute);font-size:.8rem;font-weight:700}.lhsec h3 svg{margin-left:auto;color:var(--mute)}
-.lhrec{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}
-.lhf{display:grid;place-items:center;aspect-ratio:1;border:0;border-radius:50%;background:color-mix(in srgb,var(--green) 14%,transparent);cursor:pointer;padding:0}.lhf svg{width:66%;height:66%}
-.lhag{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.lhgi{display:grid;place-items:center;aspect-ratio:1;border-radius:50%;background:color-mix(in srgb,var(--ink) 6%,transparent);opacity:.45}.lhgi.on{opacity:1;background:color-mix(in srgb,var(--green) 18%,transparent)}.lhgi svg{width:62%;height:62%}
+.lplate{position:relative;width:min(86vw,340px);aspect-ratio:1;margin:22px auto 0;border-radius:50%;background:var(--card);box-shadow:0 0 0 10px color-mix(in srgb,var(--card) 55%,transparent),0 0 0 11.5px var(--line),0 18px 40px rgba(0,0,0,.08)}
+.lpi,.lpd{position:absolute;transform:translate(-50%,-50%)}
+.lpi{width:8.6%;aspect-ratio:1;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center;animation:lpin .5s both}.lpi svg{width:100%;height:100%;overflow:visible}
+.lpd{width:1.6%;aspect-ratio:1;border-radius:50%;background:color-mix(in srgb,var(--ink) 14%,transparent)}
+@keyframes lpin{from{opacity:0;transform:translate(-50%,-50%) scale(.4)}}
+.lhcount{text-align:center;margin:22px 0 26px}.lhn{display:block;font-family:"Luckiest Guy",system-ui,sans-serif;font-weight:400;font-size:clamp(3.2rem,16vw,4.4rem);line-height:.95;color:var(--terra)}.lhcount span{display:block;margin-top:4px;color:var(--mute);font-weight:600;font-size:.95rem}
+.lhal{display:block;width:100%;border:0;background:none;padding:0;color:inherit;font:inherit;cursor:pointer;text-align:center}.lhalt{display:block;font-weight:700;font-size:.85rem;margin-bottom:10px}.lhalt em{font-style:normal;color:var(--mute);margin-left:4px}
+.lhag{display:grid;grid-template-columns:repeat(6,34px);justify-content:center;gap:8px 14px}.lhgi{display:grid;place-items:center;width:34px;height:34px;opacity:.3;filter:grayscale(1)}.lhgi.on{opacity:1;filter:none}.lhgi svg{width:100%;height:100%}
 .lhempty{text-align:center;color:var(--mute);margin:0 0 14px}
 
 html.lite .algsoon,html.lite .algok,html.lite #shq1,html.lite #shro,html.lite #shp,html.lite .shq3,html.lite #svp,html.lite #shcut{display:none!important}
@@ -7896,12 +7895,15 @@ html.lite .pfped,html.lite #favf,html.lite label:has(#pf_meals),html.lite label:
     var rec=Object.keys(last).filter(function(k){return names[k]}).sort(function(a,b){return last[a]<last[b]?1:-1})
     var gs=[];try{gs=Object.keys(AGL).map(function(g){var t=(S.log||[]).some(function(l){return l&&!l.pre&&AG[l.f]===g});return {g:g,t:t}})}catch(e){}
     return {n:n,total:all.length,rec:rec,gs:gs}}
-  function lhRender(){var w=$("lhome");if(!w||typeof ico!=="function")return;var d=lhData(),R=112,C=2*Math.PI*R,pc=d.total?d.n/d.total:0,ga=d.gs.filter(function(x){return x.t}).length;
+  function lhRender(){var w=$("lhome");if(!w||typeof ico!=="function")return;var d=lhData(),ga=d.gs.filter(function(x){return x.t}).length;
     var esc2=function(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})},tf=function(n){return typeof tFood==="function"?tFood(n):n};
-    w.innerHTML='<div class="lhring"><svg viewBox="0 0 260 260" aria-hidden="true"><circle cx="130" cy="130" r="'+R+'" class="lhtrk"/><circle cx="130" cy="130" r="'+R+'" class="lhprg" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+(C*(1-pc)).toFixed(1)+'" transform="rotate(-90 130 130)"/></svg>'+
-      '<div class="lhc"><span class="lhl">'+T3("Ha probado","Ha tastat","Has tried")+'</span><b class="lhn">'+d.n+'</b><span class="lhl">'+T3("de "+d.total+" alimentos","de "+d.total+" aliments","of "+d.total+" foods")+'</span></div></div>'+
-      (d.rec.length?'<div class="lhsec"><h3>'+T3("Lo que ha probado","El que ha tastat","What they've tried")+' <em>'+d.n+'</em></h3><div class="lhrec">'+d.rec.map(function(n){return '<button type="button" class="lhf" data-lhf="'+esc2(n)+'" aria-label="'+esc2(tf(n))+'" title="'+esc2(tf(n))+'">'+ico(n)+'</button>'}).join("")+'</div></div>':'<p class="lhempty">'+T3("Toca + para apuntar el primer alimento que prueba","Toca + per apuntar el primer aliment que tasta","Tap + to log the first food they try")+'</p>')+
-      '<button type="button" class="lhsec lhal" data-lhal="1"><h3>'+T3("Alérgenos","Al·lèrgens","Allergens")+' <em>'+ga+' '+T3("de","de","of")+' '+d.gs.length+'</em><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></h3><div class="lhag">'+d.gs.map(function(x){return '<span class="lhgi'+(x.t?" on":"")+'">'+ico((typeof AGI!=="undefined"&&AGI[x.g])||((typeof AGD!=="undefined"&&AGD[x.g])||[])[0]||"")+'</span>'}).join("")+'</div></button>';
+    var T=Math.max(d.total,1),order=d.rec.slice().reverse(),GA=Math.PI*(3-Math.sqrt(5)),pts="";
+    for(var k=0;k<T;k++){var r=46*Math.sqrt((k+.6)/T),a=k*GA,x=50+r*Math.cos(a),y=50+r*Math.sin(a),f=order[k];
+      pts+=f?'<button type="button" class="lpi" style="left:'+x.toFixed(2)+'%;top:'+y.toFixed(2)+'%" data-lhf="'+esc2(f)+'" aria-label="'+esc2(tf(f))+'">'+ico(f)+'</button>':'<i class="lpd" style="left:'+x.toFixed(2)+'%;top:'+y.toFixed(2)+'%"></i>'}
+    w.innerHTML='<div class="lplate" aria-hidden="false">'+pts+'</div>'+
+      '<div class="lhcount"><b class="lhn">'+d.n+'</b><span>'+T3("de "+d.total+" alimentos probados","de "+d.total+" aliments tastats","of "+d.total+" foods tried")+'</span></div>'+
+      (d.n?'':'<p class="lhempty">'+T3("Toca + para apuntar el primer alimento que prueba","Toca + per apuntar el primer aliment que tasta","Tap + to log the first food they try")+'</p>')+
+      '<button type="button" class="lhal" data-lhal="1"><span class="lhalt">'+T3("Alérgenos","Al·lèrgens","Allergens")+' <em>'+ga+'/'+d.gs.length+'</em></span><span class="lhag">'+d.gs.map(function(x){return '<span class="lhgi'+(x.t?" on":"")+'">'+ico((typeof AGI!=="undefined"&&AGI[x.g])||((typeof AGD!=="undefined"&&AGD[x.g])||[])[0]||"")+'</span>'}).join("")+'</span></button>';
     w.querySelectorAll("[data-lhf]").forEach(function(b){b.onclick=function(){try{openSheet(b.dataset.lhf)}catch(e){}}});var al=w.querySelector("[data-lhal]");if(al)al.onclick=function(){lhGo("al")}}
   window.lhRender=lhRender;
   function lhSetup(){if($("lhome"))return;var er=$("err");if(!er)return;var w=document.createElement("div");w.id="lhome";er.after(w);
