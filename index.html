@@ -7827,6 +7827,7 @@ html.lite #lpost svg{width:24px;height:24px}
 html.lite #v1,html.lite #v3{padding-top:14px}
 html.lite #lpost{display:none!important}
 html.lite #lstf{display:none!important}
+html.lite body.lhome .hero .logo{max-width:230px;margin:0 auto;display:block}html.lite body.lhome .hero{padding-top:4px;padding-bottom:0}html.lite body.lhome #ttl{font-size:clamp(1.3rem,6.4vw,2rem)!important}
 html.lite body[data-lv="pf"] #fsw{display:none!important}
 html.lite #lplus,html.lite body.lhome #lplus,html.lite #lpost,html.lite body.lhome #lpost{display:none!important}
 .lhact{display:flex;flex-direction:column;align-items:center;gap:6px;margin:-6px 0 10px}.lhadd{display:inline-flex;align-items:center;gap:8px;padding:14px 26px!important;border-radius:99px!important;background:var(--terra)!important;color:#fff!important;border:0!important;font-weight:700;box-shadow:0 8px 22px color-mix(in srgb,var(--terra) 35%,transparent)}.lhadd svg{width:20px;height:20px}
@@ -7838,12 +7839,12 @@ html.lite body.lhome main>section,html.lite body.lhome #fsw,html.lite body.lhome
 html.lite #lplus{display:none;position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:64px;height:64px;border-radius:50%;border:0;background:var(--terra);color:#fff;box-shadow:0 10px 28px color-mix(in srgb,var(--terra) 45%,transparent);cursor:pointer;z-index:20;place-items:center}
 html.lite body.lhome #lplus{display:grid}html.lite body.lhome:has(#sh:not(.hide)) #lplus,html.lite body.lhome:has(.ov:not(.hide)) #lplus{display:none}html.lite #lplus svg{width:32px;height:32px}
 html.lite #lprof{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:14px;z-index:5;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}html.lite #lprof svg{width:22px;height:22px}
-.lplate{position:relative;width:min(86vw,340px);aspect-ratio:1;margin:22px auto 0;border-radius:50%;background:var(--card);box-shadow:0 0 0 10px color-mix(in srgb,var(--card) 55%,transparent),0 0 0 11.5px var(--line),0 18px 40px rgba(0,0,0,.08)}
+.lplate{position:relative;width:max(200px,min(84vw,340px,calc(100dvh - 450px)));aspect-ratio:1;margin:18px auto 0;border-radius:50%;background:var(--card);box-shadow:0 0 0 10px color-mix(in srgb,var(--card) 55%,transparent),0 0 0 11.5px var(--line),0 18px 40px rgba(0,0,0,.08)}
 .lpi,.lpd{position:absolute;transform:translate(-50%,-50%)}
 .lpi{width:8.6%;aspect-ratio:1;display:grid;place-items:center;pointer-events:none;transition:translate .35s cubic-bezier(.3,1.4,.5,1)}.lpfirst .lpi{animation:lpin .35s both}.lplate{touch-action:none}.lplate{cursor:pointer;-webkit-tap-highlight-color:transparent}.lpi svg{width:100%;height:100%;overflow:visible}
 .lpd{width:1.6%;aspect-ratio:1;border-radius:50%;background:color-mix(in srgb,var(--ink) 14%,transparent)}
 @keyframes lpin{from{opacity:0;transform:translate(-50%,-50%) scale(.4)}}
-.lhcount{text-align:center;margin:22px 0 26px}.lhn{display:block;font-family:"Luckiest Guy",system-ui,sans-serif;font-weight:400;font-size:clamp(3.2rem,16vw,4.4rem);line-height:.95;color:var(--terra)}.lhcount span{display:block;margin-top:4px;color:var(--mute);font-weight:600;font-size:.95rem}
+.lhcount{text-align:center;margin:16px 0 16px}.lhn{display:block;font-family:"Luckiest Guy",system-ui,sans-serif;font-weight:400;font-size:clamp(2.8rem,13vw,3.8rem);line-height:.95;color:var(--terra)}.lhcount span{display:block;margin-top:4px;color:var(--mute);font-weight:600;font-size:.95rem}
 .lhal{display:block;width:100%;border:0;background:none;padding:0;color:inherit;font:inherit;cursor:pointer;text-align:center}.lhalt{display:block;font-weight:700;font-size:.85rem;margin-bottom:10px}.lhalt em{font-style:normal;color:var(--mute);margin-left:4px}
 .lhag{display:grid;grid-template-columns:repeat(6,34px);justify-content:center;gap:8px 14px}.lhgi{display:grid;place-items:center;width:34px;height:34px;opacity:.3;filter:grayscale(1)}.lhgi.on{opacity:1;filter:none}.lhgi svg{width:100%;height:100%}
 .lhempty{text-align:center;color:var(--mute);margin:0 0 14px}
