@@ -3477,7 +3477,7 @@ function board(){
   if(view==="list"){
     document.querySelectorAll("#gm [data-g]").forEach(b=>b.classList.toggle("on",b.dataset.g===gmode));
     const NG=["iron","zinc","fiber","protein","calcium","omega3"].map(k=>[GL[k],GCOL[k],GS[k]]);
-    if(window.LITE){const LST='<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6"/></svg>';
+    if(window.LITE){const LST='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--green)"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="var(--card)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';LSTF="all";
       const lf=x=>(!q||norm(x.n).includes(q)||norm(tFood(x.n)).includes(q))&&(LSTF==="yes"?!!m[x.n]:LSTF==="no"?!m[x.n]:true);
       if(!window.LCAT||!C.some(c=>c[0]===window.LCAT))window.LCAT=C[0][0];
       const tabs=q?"":`<div class="lcats" role="tablist">`+C.map(c=>{const all=ALL.filter(x=>x.c===c[0]),tn=all.filter(x=>m[x.n]).length,on=c[0]===window.LCAT;return `<button type="button" role="tab" class="lcat${on?" on":""}" data-lc="${esc(c[0])}" aria-selected="${on}"><span class="cico">${ico(CATI[c[0]]||"Manzana")}</span><span>${esc(c[0])}</span><em>${tn}/${all.length}</em></button>`}).join("")+`</div>`;
@@ -7828,6 +7828,15 @@ html.lite body[data-v="1"] #lpost,html.lite body[data-v="3"] #lpost{display:grid
 html.lite #lpost svg{width:24px;height:24px}
 html.lite #v1,html.lite #v3{padding-top:14px}
 html.lite #lpost{display:none!important}
+html.lite #lstf{display:none!important}
+html.lite .fpc .lpn{display:block;margin:6px 0 12px;font-size:.8rem;font-weight:600;color:var(--mute)}
+html.lite .fpc #q{min-height:42px;padding:8px 14px;margin-bottom:10px}
+html.lite .ltile{border:0!important;background:color-mix(in srgb,var(--ink) 5%,transparent)!important;font-weight:500!important;color:var(--ink)}
+html.lite .ltile.done{background:color-mix(in srgb,var(--green) 18%,transparent)!important;font-weight:600!important}
+html.lite .ltile .obok svg{fill:initial;stroke:none}
+html.lite .ltile.rx{background:color-mix(in srgb,var(--red,#c0392b) 14%,transparent)!important}
+html.lite .lcat{padding:5px 10px 5px 6px;font-size:.78rem;border-width:1px}html.lite .lcat .cico svg{width:18px;height:18px}html.lite .lcat .cico{width:auto;min-width:0}
+
 .lgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:4px 0 6px}
 .lcats{display:flex;gap:8px;overflow-x:auto;margin:4px -4px 10px;padding:2px 4px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.lcats::-webkit-scrollbar{display:none}
 .lcat{flex:none;display:flex;align-items:center;gap:6px;padding:6px 12px 6px 8px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 .82rem Montserrat,sans-serif;cursor:pointer;white-space:nowrap}.lcat .cico svg{width:22px;height:22px}.lcat em{font-style:normal;font-size:.72rem;color:var(--mute);font-weight:700}.lcat.on{border-color:var(--terra);background:color-mix(in srgb,var(--terra) 12%,var(--card))}.lnone{padding:10px 2px}
@@ -7870,7 +7879,7 @@ html.lite .pfped,html.lite #favf,html.lite label:has(#pf_meals),html.lite label:
     var pa=$("pfA");if(pa&&!$("litec")){var c=document.createElement("div");c.id="litec";c.className="card litec";var T3=function(a,b,d){return typeof TT==="function"?TT(a,b,d):a};
       c.innerHTML='<div><b>'+T3("Versión sencilla","Versió senzilla","Simple version")+'</b><p>'+T3("¿Menú, recetas y lista de la compra?","Menú, receptes i llista de la compra?","Menu, recipes and shopping list?")+'</p></div><button type="button" class="btn sm" id="litefull">'+T3("App completa","App completa","Full app")+'</button>';
       c.setAttribute("data-notr","1");pa.insertBefore(c,pa.firstChild);$("litefull").onclick=function(){try{localStorage.removeItem("pa_lite")}catch(e){}location.href=location.pathname}}
-    var fpc=document.querySelector("#v1 .fpc");if(fpc&&!$("lpbar")){var tip=fpc.querySelector(":scope>p.mute");if(tip){var bar=document.createElement("div");bar.id="lpbar";bar.className="lpbar";tip.parentNode.insertBefore(bar,tip);bar.appendChild(tip);
+    var fpc=document.querySelector("#v1 .fpc");if(fpc&&!$("lpbar")){var tip=fpc.querySelector(":scope>p.mute");if(tip){var bar=fpc.querySelector(".tkh");bar.id="lpbar";tip.style.display="none";var fn=$("fp_n"),tb=fpc.querySelector(".tkbar");if(fn&&tb){fn.classList.add("lpn");tb.after(fn)}
       var pb=document.createElement("button");pb.type="button";pb.className="lpbtn";pb.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg><span>'+(typeof TT==="function"?TT("Su póster","El seu pòster","Their poster"):"Su póster")+'</span>';pb.onclick=function(){try{posterOpen()}catch(e){}};bar.appendChild(pb)}}
     document.querySelectorAll("#pfA h3.sec").forEach(function(x){if(/^(Alimentación|Alimentació|Feeding|Sugerencias|Suggeriments|Suggestions)$/.test(x.textContent.trim()))x.style.display="none"});
     document.querySelectorAll("#pfA h3.sec").forEach(function(x){if(/Plan de comidas|Pla d'àpats|Meal plan/.test(x.textContent))x.textContent=(typeof TT==="function"?TT("Alimentación","Alimentació","Feeding"):"Alimentación")});
