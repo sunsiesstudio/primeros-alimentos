@@ -7829,6 +7829,24 @@ html.lite #lpost svg{width:24px;height:24px}
 html.lite #v1,html.lite #v3{padding-top:14px}
 html.lite #lpost{display:none!important}
 html.lite #lstf{display:none!important}
+html.lite .tabs{display:none!important}
+html.lite body.lhome main>section,html.lite body.lhome #fsw,html.lite body.lhome .age{display:none!important}
+#lhome{display:none}html.lite body.lhome #lhome{display:block;padding:6px 0 120px}
+html.lite #lplus{display:none;position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:72px;height:72px;border-radius:50%;border:0;background:var(--terra);color:#fff;box-shadow:0 10px 28px color-mix(in srgb,var(--terra) 45%,transparent);cursor:pointer;z-index:20;place-items:center}
+html.lite body.lhome #lplus{display:grid}html.lite #lplus svg{width:32px;height:32px}
+html.lite #lprof{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:14px;z-index:5;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}html.lite #lprof svg{width:22px;height:22px}
+html.lite body.lhome #lpost{display:grid!important}
+.lhring{position:relative;width:min(78vw,300px);aspect-ratio:1;margin:8px auto 18px}.lhring svg{width:100%;height:100%}
+.lhtrk{fill:none;stroke:color-mix(in srgb,var(--ink) 9%,transparent);stroke-width:20}.lhprg{fill:none;stroke:var(--terra);stroke-width:20;stroke-linecap:round;transition:stroke-dashoffset .6s}
+.lhc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.lhn{font-family:"Luckiest Guy",system-ui,sans-serif;font-weight:400;font-size:clamp(3.6rem,20vw,5rem);line-height:1;color:var(--ink);margin:6px 0 2px}.lhl{color:var(--mute);font-weight:600;font-size:.92rem}
+.lhsec{display:block;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:14px 16px 16px;margin:0 0 12px;color:inherit;font:inherit}
+.lhsec h3{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:.95rem}.lhsec h3 em{font-style:normal;color:var(--mute);font-size:.8rem;font-weight:700}.lhsec h3 svg{margin-left:auto;color:var(--mute)}
+.lhrec{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}
+.lhf{display:grid;place-items:center;aspect-ratio:1;border:0;border-radius:50%;background:color-mix(in srgb,var(--green) 14%,transparent);cursor:pointer;padding:0}.lhf svg{width:66%;height:66%}
+.lhag{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.lhgi{display:grid;place-items:center;aspect-ratio:1;border-radius:50%;background:color-mix(in srgb,var(--ink) 6%,transparent);opacity:.45}.lhgi.on{opacity:1;background:color-mix(in srgb,var(--green) 18%,transparent)}.lhgi svg{width:62%;height:62%}
+.lhempty{text-align:center;color:var(--mute);margin:0 0 14px}
+
 html.lite .algsoon,html.lite .algok,html.lite #shq1,html.lite #shro,html.lite #shp,html.lite .shq3,html.lite #svp,html.lite #shcut{display:none!important}
 html.lite .hero{text-align:center}html.lite #ttl{display:inline-block;vertical-align:middle}.ltag{display:inline-block;vertical-align:middle;margin-left:8px;padding:3px 9px 2px;border-radius:99px;background:var(--terra);color:var(--card);font:800 .7rem Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;position:relative;top:-1px}
 html.lite .fpc .lpn{display:block;margin:6px 0 12px;font-size:.8rem;font-weight:600;color:var(--mute)}
@@ -7865,6 +7883,32 @@ html.lite .pfped,html.lite #favf,html.lite label:has(#pf_meals),html.lite label:
   document.documentElement.classList.add("lite");
   try{document.title="Primeros alimentos · Lite"}catch(e){}
   function $(i){return document.getElementById(i)}
+
+  // ---- Inicio de la Lite (estilo Napper): una sola pantalla con el progreso y un + para añadir ----
+  function T3(a,b,c){return typeof TT==="function"?TT(a,b,c):a}
+  window.LV=window.LV||"home";
+  function lhGo(v){window.LV=v;var hb=document.body;if(v==="home"){hb.classList.add("lhome");lhRender();window.scrollTo(0,0)}else{hb.classList.remove("lhome")}
+    try{if(v==="foods")SW[0][2]();else if(v==="al")SW[1][2]();else if(v==="pf"){window.PTAB="a";SW[9][2]()}}catch(e){}if(v!=="home")window.scrollTo(0,0);lhChrome()}
+  window.lhGo=lhGo;
+  function lhChrome(){var h=window.LV==="home",pb=$("lprof");if(pb){pb.innerHTML=h?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';pb.setAttribute("aria-label",h?T3("Perfil","Perfil","Profile"):T3("Volver","Torna","Back"))}}
+  function lhData(){var tried={},last={};try{(S.log||[]).forEach(function(l){if(!l||!l.f||l.pre)return;tried[l.f]=1;if(!last[l.f]||l.d>last[l.f])last[l.f]=l.d||""})}catch(e){}
+    var all=(typeof ALL!=="undefined"?ALL:[]),names={};all.forEach(function(x){names[x.n]=1});var n=Object.keys(tried).filter(function(k){return names[k]}).length;
+    var rec=Object.keys(last).filter(function(k){return names[k]}).sort(function(a,b){return last[a]<last[b]?1:-1})
+    var gs=[];try{gs=Object.keys(AGL).map(function(g){var t=(S.log||[]).some(function(l){return l&&!l.pre&&AG[l.f]===g});return {g:g,t:t}})}catch(e){}
+    return {n:n,total:all.length,rec:rec,gs:gs}}
+  function lhRender(){var w=$("lhome");if(!w||typeof ico!=="function")return;var d=lhData(),R=112,C=2*Math.PI*R,pc=d.total?d.n/d.total:0,ga=d.gs.filter(function(x){return x.t}).length;
+    var esc2=function(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})},tf=function(n){return typeof tFood==="function"?tFood(n):n};
+    w.innerHTML='<div class="lhring"><svg viewBox="0 0 260 260" aria-hidden="true"><circle cx="130" cy="130" r="'+R+'" class="lhtrk"/><circle cx="130" cy="130" r="'+R+'" class="lhprg" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+(C*(1-pc)).toFixed(1)+'" transform="rotate(-90 130 130)"/></svg>'+
+      '<div class="lhc"><span class="lhl">'+T3("Ha probado","Ha tastat","Has tried")+'</span><b class="lhn">'+d.n+'</b><span class="lhl">'+T3("de "+d.total+" alimentos","de "+d.total+" aliments","of "+d.total+" foods")+'</span></div></div>'+
+      (d.rec.length?'<div class="lhsec"><h3>'+T3("Lo que ha probado","El que ha tastat","What they've tried")+' <em>'+d.n+'</em></h3><div class="lhrec">'+d.rec.map(function(n){return '<button type="button" class="lhf" data-lhf="'+esc2(n)+'" aria-label="'+esc2(tf(n))+'" title="'+esc2(tf(n))+'">'+ico(n)+'</button>'}).join("")+'</div></div>':'<p class="lhempty">'+T3("Toca + para apuntar el primer alimento que prueba","Toca + per apuntar el primer aliment que tasta","Tap + to log the first food they try")+'</p>')+
+      '<button type="button" class="lhsec lhal" data-lhal="1"><h3>'+T3("Alérgenos","Al·lèrgens","Allergens")+' <em>'+ga+' '+T3("de","de","of")+' '+d.gs.length+'</em><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></h3><div class="lhag">'+d.gs.map(function(x){return '<span class="lhgi'+(x.t?" on":"")+'">'+ico((typeof AGI!=="undefined"&&AGI[x.g])||((typeof AGD!=="undefined"&&AGD[x.g])||[])[0]||"")+'</span>'}).join("")+'</div></button>';
+    w.querySelectorAll("[data-lhf]").forEach(function(b){b.onclick=function(){try{openSheet(b.dataset.lhf)}catch(e){}}});var al=w.querySelector("[data-lhal]");if(al)al.onclick=function(){lhGo("al")}}
+  window.lhRender=lhRender;
+  function lhSetup(){if($("lhome"))return;var er=$("err");if(!er)return;var w=document.createElement("div");w.id="lhome";er.after(w);
+    var pl=document.createElement("button");pl.id="lplus";pl.type="button";pl.setAttribute("aria-label",T3("Apuntar un alimento","Apunta un aliment","Log a food"));pl.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';pl.onclick=function(){lhGo("foods");setTimeout(function(){var q=$("q");if(q)try{q.focus({preventScroll:true})}catch(e){}},250)};document.body.appendChild(pl);
+    var pb=document.createElement("button");pb.id="lprof";pb.type="button";pb.onclick=function(){lhGo(window.LV==="home"?"pf":"home")};document.body.appendChild(pb);
+    if(typeof render==="function"&&!render.__lh){var r0=render;window.render=function(){var o=r0.apply(this,arguments);try{if(window.LV==="home")lhRender()}catch(e){}return o};window.render.__lh=1}
+    lhGo("home")}
   function setup(){
     var nB=$("nB"),t4=$("t4");if(!nB||!t4||typeof SW==="undefined")return false;
     var sp=nB.querySelector("span");if(sp)sp.textContent=(typeof TT==="function"?TT("Alimentos","Aliments","Foods"):"Alimentos");
@@ -7887,7 +7931,7 @@ html.lite .pfped,html.lite #favf,html.lite label:has(#pf_meals),html.lite label:
     document.querySelectorAll("#pfA h3.sec").forEach(function(x){if(/^(Alimentación|Alimentació|Feeding|Sugerencias|Suggeriments|Suggestions)$/.test(x.textContent.trim()))x.style.display="none"});
     document.querySelectorAll("#pfA h3.sec").forEach(function(x){if(/Plan de comidas|Pla d'àpats|Meal plan/.test(x.textContent))x.textContent=(typeof TT==="function"?TT("Alimentación","Alimentació","Feeding"):"Alimentación")});
     return true}
-  function guard(){try{if(!setup())return;if(typeof curV!=="undefined"&&(curV===2||curV===5)){SW[0][2]()}if(typeof curV!=="undefined"&&curV===4&&window.PTAB!=="a"){window.PTAB="a";tab(4)}}catch(e){}}
+  function guard(){try{if(!setup())return;lhSetup();if(typeof curV!=="undefined"&&(curV===2||curV===5)){SW[0][2]()}if(typeof curV!=="undefined"&&curV===4&&window.PTAB!=="a"){window.PTAB="a";tab(4)}}catch(e){}}
   setInterval(guard,400);document.addEventListener("DOMContentLoaded",guard);guard();
 })();
 </script>
