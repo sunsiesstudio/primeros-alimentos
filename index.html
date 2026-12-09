@@ -582,7 +582,7 @@ details.rxa summary{color:var(--terra);padding:10px 0;min-height:44px;display:fl
 details.rxa[open] summary{border-bottom:1px solid color-mix(in srgb,var(--terra) 30%,transparent);margin-bottom:6px}
 .tkc #tk{display:block}
 .tkc details.g{background:none;border:0;border-top:1px solid var(--line);border-radius:0;margin:0}
-.tkc details.g summary{padding:14px 2px;min-height:52px}
+.tkc details.g summary{padding:14px 2px;min-height:52px}#tk details.g>summary{flex-wrap:nowrap;column-gap:8px}#tk details.g>summary::after,#tk details.g>summary>.cico{flex:none}#tk details.g>summary>b{flex:1 1 auto;min-width:min-content}#tk details.g>summary>.aglast,#tk details.g>summary>.tag{flex:none;white-space:nowrap}
 .tkc details.g summary b{flex:1;font-size:1.02rem}
 .tkc details.g>summary:after{content:"";width:9px;height:9px;border-right:2px solid var(--green);border-bottom:2px solid var(--green);transform:rotate(45deg);transition:transform .15s;margin:0 4px 4px 4px}
 .tkc details.g[open]>summary:after{transform:rotate(-135deg);margin:4px 4px 0 4px}
@@ -6366,7 +6366,7 @@ function famUI(){const w=$("cgw");if(!w||!USER)return;const esc=s=>String(s||"")
     h+=`<div class="prow cvgtx" style="border-top:0"><div class="cvgi">${CGICO}</div><div><div class="lab">${TT("Compartes los datos de ","Comparteixes les dades de ","You share ")+esc(famNames())+TT(""," ","'s data")}</div><div class="mute">${f.em?esc(f.em):""}</div></div></div>
       <div class="prow"><button type="button" class="btn" id="cglv">${TT("Dejar de compartir","Deixa de compartir","Stop sharing")}</button></div>`}
   else{const M=window.__members||{},ks=Object.keys(M).sort((a,b)=>((M[a]||{}).at||0)-((M[b]||{}).at||0));
-    h+=`<div class="prow cvgtx" style="border-top:0"><div class="cvgi">${CGICO}</div><div class="mute">${TT(`Invita a la pareja, los abuelos o a quien cuide de ${esc(famNames())}: verán el mismo menú y podrán apuntar lo que come.`,`Convida la parella, els avis o qui tingui cura ${caDe?caDe(esc(famNames())):"de "+esc(famNames())}: veuran el mateix menú i podran apuntar el que menja.`,`Invite a partner, grandparents or anyone who looks after ${esc(famNames())}: they'll see the same menu and can log what they eat.`)}</div></div>`;
+    h+=`<div class="prow cvgtx" style="border-top:0"><div class="cvgi">${CGICO}</div><div class="mute">${(window.LITE?TT(`Invita a la pareja, los abuelos o a quien cuide de ${esc(famNames())}: podrán ver y apuntar lo que prueba.`,`Convida la parella, els avis o qui tingui cura ${caDe?caDe(esc(famNames())):"de "+esc(famNames())}: podran veure i apuntar el que tasta.`,`Invite a partner, grandparents or anyone who looks after ${esc(famNames())}: they can see and log what they try.`):TT(`Invita a la pareja, los abuelos o a quien cuide de ${esc(famNames())}: verán el mismo menú y podrán apuntar lo que come.`,`Convida la parella, els avis o qui tingui cura ${caDe?caDe(esc(famNames())):"de "+esc(famNames())}: veuran el mateix menú i podran apuntar el que menja.`,`Invite a partner, grandparents or anyone who looks after ${esc(famNames())}: they'll see the same menu and can log what they eat.`))}</div></div>`;
     ks.forEach(k=>{const m=M[k]||{},at=m.at?new Date(m.at).toLocaleDateString(LOC(),{day:"numeric",month:"long"}):"";
       h+=`<div class="prow"><div style="min-width:0"><div class="lab cvgem">${esc(m.em||TT("Cuidador","Cuidador","Caregiver"))}</div>${at?`<div class="mute">${TT("Desde el ","Des del ","Since ")+at}</div>`:""}</div><button type="button" class="dg cgrm" data-cgrm="${esc(k)}">${TT("Quitar","Treu","Remove")}</button></div>`});
     h+=`<div class="prow"><button type="button" class="btn p" id="cginv">${TT("Invitar a un cuidador","Convida un cuidador","Invite a caregiver")}</button></div>`}
@@ -7816,13 +7816,14 @@ html.lite body[data-v="3"] .tabs #nB.on+#nAL{background:color-mix(in srgb,var(--
 html.lite #lpost{display:none;position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:14px;z-index:5;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--terra);place-items:center;cursor:pointer;padding:0}
 html.lite body[data-v="1"] #lpost,html.lite body[data-v="3"] #lpost{display:grid}
 html.lite #lpost svg{width:24px;height:24px}
+.litec{margin:4px 0 18px;padding:18px!important}.litec .disp{font-size:1.15rem;color:var(--green)}.litec p{margin:6px 0 14px;color:var(--mute);line-height:1.45}.litec .btn{width:100%}
 html.lite body #pfbabs.pfbabs{display:flex!important;gap:16px;margin:6px 2px 20px;padding:8px!important;overflow:visible!important}
 html.lite body #pfbabs .pfbb{flex-direction:column;min-width:0;padding:0}
 html.lite body #pfbabs .pfbb>span[data-clarity-mask]{display:none}
 html.lite body #pfbabs.pfbabs .pfbb .bav{width:58px!important;height:58px!important;min-width:58px!important;min-height:58px!important;max-height:58px!important;flex:none!important;aspect-ratio:1/1;border-radius:50%!important;padding:0!important;font-size:1.3rem!important}html.lite body #pfbabs.pfbabs .pfbb{height:auto!important;width:auto!important;border:0!important;background:none!important}html.lite #pfin2 .pf label:has(#pf_diet){border-top:0!important;padding-top:0!important}
 html.lite body #pfbabs .pfbb.on .bav{box-shadow:0 0 0 3px var(--bg),0 0 0 5.5px var(--terra)!important}
 html.lite body #pfbabs .pfbb.add .bav{background:none!important;border:1.5px dashed var(--blue)!important;color:var(--blue)!important;box-shadow:none!important}
-html.lite label:has(#pf_meals),html.lite label:has(#pf_sty),html.lite label:has(#pf_every),html.lite label:has(#pf_cx),html.lite label:has(#pf_fz),html.lite #pf_mlh,html.lite #pf_sth,html.lite #pf_stn,html.lite #pf_note,html.lite #dpop,html.lite .prow:has(button[onclick*="appTour"]){display:none!important}
+html.lite .pfped,html.lite #favf,html.lite label:has(#pf_meals),html.lite label:has(#pf_sty),html.lite label:has(#pf_every),html.lite label:has(#pf_cx),html.lite label:has(#pf_fz),html.lite #pf_mlh,html.lite #pf_sth,html.lite #pf_stn,html.lite #pf_note,html.lite #dpop,html.lite .prow:has(button[onclick*="appTour"]){display:none!important}
 </style>
 <script>
 (function(){
@@ -7844,6 +7845,10 @@ html.lite label:has(#pf_meals),html.lite label:has(#pf_sty),html.lite label:has(
     if(!$("lpost")){var h=document.querySelector(".hero");if(h){var p=document.createElement("button");p.id="lpost";p.type="button";p.setAttribute("aria-label",typeof TT==="function"?TT("Ver su póster","Veure el seu pòster","See their poster"):"Ver su póster");
       p.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg>';
       p.onclick=function(){try{posterOpen()}catch(e){}};document.body.appendChild(p)}}
+    document.querySelectorAll(".rxsteps li").forEach(function(li){if(!li.dataset.lt&&/men[uú]/i.test(li.textContent)){li.dataset.lt="1";li.innerHTML="<b>"+(typeof TT==="function"?TT("Si confirma una alergia, márcala en el Perfil.","Si confirma una al·lèrgia, marca-la al Perfil.","If an allergy is confirmed, mark it in your Profile."):"Si confirma una alergia, márcala en el Perfil.")+"</b>"}});
+    var pa=$("pfA");if(pa&&!$("litec")){var c=document.createElement("div");c.id="litec";c.className="card litec";var T3=function(a,b,d){return typeof TT==="function"?TT(a,b,d):a};
+      c.innerHTML='<b class="disp">'+T3("Versión sencilla","Versió senzilla","Simple version")+'</b><p>'+T3("Solo para apuntar qué alimentos y alérgenos va probando. Si quieres menú semanal, recetas y lista de la compra, pasa a la app completa: todo lo apuntado se queda igual.","Només per apuntar quins aliments i al·lèrgens va tastant. Si vols menú setmanal, receptes i llista de la compra, passa a l'app completa: tot el que has apuntat es queda igual.","Just for logging which foods and allergens they try. For a weekly menu, recipes and a shopping list, switch to the full app: everything you've logged stays the same.")+'</p><button type="button" class="btn" id="litefull">'+T3("Usar la app completa","Fes servir l'app completa","Use the full app")+'</button>';
+      c.setAttribute("data-notr","1");pa.insertBefore(c,pa.firstChild);$("litefull").onclick=function(){try{localStorage.removeItem("pa_lite")}catch(e){}location.href=location.pathname}}
     document.querySelectorAll("#pfA h3.sec").forEach(function(x){if(/Plan de comidas|Pla d'àpats|Meal plan/.test(x.textContent))x.textContent=(typeof TT==="function"?TT("Alimentación","Alimentació","Feeding"):"Alimentación")});
     return true}
   function guard(){try{if(!setup())return;if(typeof curV!=="undefined"&&(curV===2||curV===5)){SW[0][2]()}if(typeof curV!=="undefined"&&curV===4&&window.PTAB!=="a"){window.PTAB="a";tab(4)}}catch(e){}}
